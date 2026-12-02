@@ -55,7 +55,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         window.setTimeout(() => {
             typing.remove();
-            addMessage(item.answer, 'bot');
+            const answer = addMessage(item.answer, 'bot');
+            if (item.link) {
+                const link = document.createElement('a');
+                link.className = 'faq-chat__answer-link';
+                link.href = item.link.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = item.link.label;
+                answer.append(' ', link);
+            }
             isTyping = false;
             showQuestions();
         }, 700);

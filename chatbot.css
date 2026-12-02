@@ -129,6 +129,17 @@
     letter-spacing: 3px;
 }
 
+.faq-chat__answer-link {
+    color: #d8b4fe;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.faq-chat__answer-link:hover {
+    color: #fff;
+}
+
 .faq-chat__options {
     display: flex;
     flex-direction: column;

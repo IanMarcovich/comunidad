@@ -4,7 +4,11 @@ window.YAG3R_CHATBOT_FAQ = {
     questions: [
         {
             question: '¿Cómo me uno a la comunidad?',
-            answer: '¡Nos encantaría tenerte! Únete a nuestro servidor de Discord desde discord.gg/4b84j9wc8S y preséntate para empezar.'
+            answer: '¡Nos encantaría tenerte! Entra a nuestro servidor y preséntate para empezar.',
+            link: {
+                label: 'Unirme a Discord',
+                url: 'https://discord.gg/4b84j9wc8S'
+            }
         },
         {
             question: '¿Qué juegos suelen jugar?',
