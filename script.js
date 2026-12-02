@@ -605,21 +605,39 @@ function typeWriter() {
 
 // === CURSOR PERSONALIZADO ===
 function initCustomCursor() {
-    const cursor = document.createElement('div');
-    cursor.style.cssText = `
-        position: fixed;
-        width: 20px;
-        height: 20px;
-        background: rgba(139, 92, 246, 0.3);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-        mix-blend-mode: difference;
-        transition: transform 0.1s ease;
-    `;
-    document.body.appendChild(cursor);
+    const desktopPointer = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+    let cursor = null;
+
+    const updateCursor = () => {
+        if (!desktopPointer.matches) {
+            cursor?.remove();
+            cursor = null;
+            return;
+        }
+
+        if (cursor) return;
+
+        cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        cursor.style.cssText = `
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        `;
+        document.body.appendChild(cursor);
+    };
+
+    desktopPointer.addEventListener('change', updateCursor);
+    updateCursor();
 
     document.addEventListener('mousemove', (e) => {
+        if (!cursor) return;
         cursor.style.left = e.clientX - 10 + 'px';
         cursor.style.top = e.clientY - 10 + 'px';
     });
@@ -627,11 +645,13 @@ function initCustomCursor() {
     // Efectos hover
     document.querySelectorAll('a, button').forEach(el => {
         el.addEventListener('mouseenter', () => {
+            if (!cursor) return;
             cursor.style.transform = 'scale(2)';
             cursor.style.background = 'rgba(139, 92, 246, 0.6)';
         });
         
         el.addEventListener('mouseleave', () => {
+            if (!cursor) return;
             cursor.style.transform = 'scale(1)';
             cursor.style.background = 'rgba(139, 92, 246, 0.3)';
         });
@@ -756,10 +776,8 @@ document.addEventListener('DOMContentLoaded', function() {
             addParticleStyles();
             createParticles();
             
-            // Cursor personalizado solo en desktop
-            if (window.innerWidth > 768) {
-                initCustomCursor();
-            }
+            // Mostrar el cursor personalizado solo con puntero fino y hover.
+            initCustomCursor();
             
             // Ocultar loader y mostrar contenido
             hidePageLoader();
