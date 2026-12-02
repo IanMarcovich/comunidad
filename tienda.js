@@ -1,4 +1,7 @@
 // Productos disponibles en la tienda
+
+
+
 const products = [
     {
         id: 1,
@@ -35,26 +38,7 @@ const products = [
             'tienda_imagenes/stickers.png'
         ]
     },
-    {
-        id: 5,
-        name: 'Botella Térmica',
-        description: 'Botella de acero inoxidable 500ml. Mantiene bebidas frías o calientes durante horas.',
-        price: 39.99,
-        images: [
-            'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&h=500&fit=crop',
-            'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=500&fit=crop'
-        ]
-    },
-    {
-        id: 6,
-        name: 'Taza Gaming',
-        description: 'Taza cerámica con diseño exclusivo. Perfecta para café, té o cualquier bebida caliente.',
-        price: 19.99,
-        images: [
-            'https://images.unsplash.com/photo-1514432324607-2e467f4af445?w=600&h=500&fit=crop',
-            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=500&fit=crop'
-        ]
-    }
+
 ];
 
 // Estado del carrito

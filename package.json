@@ -1,0 +1,21 @@
+{
+  "name": "comunidad",
+  "version": "1.0.0",
+  "description": "- **Production**: [web.yag3r.com](https://web.yag3r.com) - **GitHub Pages**: Auto-deployment configurado",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IanMarcovich/comunidad.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/IanMarcovich/comunidad/issues"
+  },
+  "homepage": "https://github.com/IanMarcovich/comunidad#readme"
+}

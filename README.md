@@ -12,7 +12,6 @@
 
 ## 🛠️ Features
 - ✅ Navegación responsive con menú
-- ✅ Integración Spotify
 - ✅ Enlaces Discord actualizados
 - ✅ Animaciones y contadores
 - ✅ Formularios funcionales

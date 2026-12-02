@@ -67,6 +67,34 @@ function initNavbarEffects() {
     });
 }
 
+function initMobileMenu() {
+    const navToggle = document.querySelector('.nav-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (!navToggle || !navMenu) return;
+
+    navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        navToggle.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('open');
+            }
+        });
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navMenu.classList.remove('active');
+            navToggle.classList.remove('open');
+        }
+    });
+}
+
 // === NAVEGACIÓN ACTIVA ===
 function initActiveNavigation() {
     const sections = document.querySelectorAll('section[id]');
@@ -432,7 +460,6 @@ function initDonations() {
 // === SISTEMA DE REPRODUCTOR DE MÚSICA ===
 function initMusicPlayer() {
     console.log('🎵 Sistema de música inicializado');
-    // El reproductor de música ahora usa audio HTML5 en lugar de Spotify
 }
 
 // === MOSTRAR PROCESO DE DONACIÓN ===
@@ -707,6 +734,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Funciones básicas de UI
             initSmoothScroll();
             initNavbarEffects();
+            initMobileMenu();
             initActiveNavigation();
             initScrollAnimations();
             animateNumbers();
